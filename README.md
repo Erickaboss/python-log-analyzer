@@ -1,46 +1,51 @@
-# Python Log Analyzer
+# JavaScript Code Analyzer
 
-A beginner-to-intermediate Python project that reads a log file, parses it, and displays a clean summary report in the terminal.
+A Node.js command-line tool that analyzes a JavaScript file and reports key metrics: total lines, number of functions, and number of loops.
 
-Built to demonstrate core Python skills: file I/O, string parsing, and basic data analysis — great for a GitHub portfolio.
+Built with zero dependencies using only Node.js built-ins — great for a developer portfolio.
 
 ---
 
-## Features
+## How It Works
 
-- Reads any `.log` file line by line
-- Detects and counts `ERROR`, `WARNING`, and `INFO` entries
-- Displays a formatted terminal report
-- Lists all ERROR messages in detail
-- Clean, modular code using functions
+The analyzer reads a `.js` file line by line using the `fs` module, then applies regex patterns to detect:
+
+- `function` keyword → counts function declarations
+- `for` / `while` keywords → counts loop statements
+
+Results are printed as a clean terminal report.
 
 ---
 
 ## Project Structure
 
 ```
-python-log-analyzer/
-├── analyzer.py    # Main program
-├── sample.log     # Example log file
+javascript-code-analyzer/
+├── analyzer.js    # Main analyzer program
+├── example.js     # Sample JavaScript file to analyze
 └── README.md
 ```
 
 ---
 
-## How to Run
+## Installation
 
-1. Make sure Python 3.10+ is installed.
-2. Clone or download this repository.
-3. Run the analyzer:
+No dependencies required. Just make sure Node.js is installed.
 
 ```bash
-python analyzer.py
+node --version  # should be v14 or higher
 ```
 
-To analyze a different log file, edit the `analyze()` call at the bottom of `analyzer.py`:
+Clone or download the project, then run:
 
-```python
-analyze("your_file.log")
+```bash
+node analyzer.js
+```
+
+To analyze a different file, update the `analyze()` call at the bottom of `analyzer.js`:
+
+```js
+analyze("your-file.js");
 ```
 
 ---
@@ -49,22 +54,12 @@ analyze("your_file.log")
 
 ```
 ==================================================
-         PYTHON LOG ANALYZER - REPORT
+     JAVASCRIPT CODE ANALYZER - REPORT
 ==================================================
-  File   : sample.log
-  Total  : 20 log entries
-
-  ERROR     : 4 occurrence(s)
-  WARNING   : 4 occurrence(s)
-  INFO      : 12 occurrence(s)
-
---------------------------------------------------
-
-  ERROR Details:
-    -> 2024-01-15 08:04:33 ERROR Failed to connect to database: timeout
-    -> 2024-01-15 08:07:15 ERROR Null pointer exception in module 'payments'
-    -> 2024-01-15 08:10:30 ERROR Unable to write to log file: permission denied
-    -> 2024-01-15 08:15:05 ERROR Service 'email-worker' crashed unexpectedly
+  File       : example.js
+  Total Lines: 43
+  Functions  : 4
+  Loops      : 4
 ==================================================
 ```
 
@@ -72,5 +67,5 @@ analyze("your_file.log")
 
 ## Requirements
 
-- Python 3.10+
-- No external dependencies
+- Node.js v14+
+- No external packages
